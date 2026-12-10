@@ -1,7 +1,7 @@
 {
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "is_rebalance_day": false,
-  "usd_krw_rate": 1318.7099609375,
+  "usd_krw_rate": 1320.5999755859375,
   "classes": [
     {
       "name": "주식",
@@ -9,11 +9,11 @@
       "candidates": [
         {
           "ticker": "SPYM",
-          "return_lookback": 0.06842767444737907
+          "return_lookback": 0.07198579805669736
         },
         {
           "ticker": "IEFA",
-          "return_lookback": 0.0961679210132842
+          "return_lookback": 0.10238493267538695
         }
       ],
       "selected_asset": "IEFA",
@@ -25,11 +25,11 @@
       "candidates": [
         {
           "ticker": "LQD",
-          "return_lookback": -0.02787658066761911
+          "return_lookback": -0.01764986580907868
         },
         {
           "ticker": "HYG",
-          "return_lookback": -0.003571939803317825
+          "return_lookback": 0.005791068012380718
         }
       ],
       "selected_asset": "BIL",
@@ -41,11 +41,11 @@
       "candidates": [
         {
           "ticker": "REET",
-          "return_lookback": 0.09992452582144185
+          "return_lookback": 0.10958844418236491
         },
         {
           "ticker": "REM",
-          "return_lookback": -0.25532453810022415
+          "return_lookback": -0.23455235024894738
         }
       ],
       "selected_asset": "REET",
@@ -57,11 +57,11 @@
       "candidates": [
         {
           "ticker": "TLT",
-          "return_lookback": -0.04889439811345475
+          "return_lookback": -0.03371123389519781
         },
         {
           "ticker": "GLD",
-          "return_lookback": -0.10824453168816606
+          "return_lookback": -0.08486850924462785
         }
       ],
       "selected_asset": "BIL",
@@ -69,7 +69,7 @@
     }
   ],
   "safe_asset": "BIL",
-  "safe_asset_return": 0.033519020858249204,
+  "safe_asset_return": 0.036878456144477934,
   "lookback_months": 12,
   "target_allocation": [
     {
@@ -89,14 +89,14 @@
     {
       "ticker": "IEFA",
       "shares": 39,
-      "price": 94.51000213623047,
-      "value": 3685.89
+      "price": 94.77999877929688,
+      "value": 3696.42
     },
     {
       "ticker": "GLD",
       "shares": 10,
-      "price": 344.6099853515625,
-      "value": 3446.1
+      "price": 352.7099914550781,
+      "value": 3527.1
     },
     {
       "ticker": "REET",
@@ -105,14 +105,14 @@
       "value": 3565.73
     }
   ],
-  "total_value": 14106.72,
+  "total_value": 14198.25,
   "cash": 3409,
   "rebalance_actions": [
     {
       "ticker": "BIL",
       "action": "BUY",
       "shares_delta": 77,
-      "target_value": 7053.36,
+      "target_value": 7099.12,
       "current_value": 0.0
     },
     {
@@ -120,20 +120,20 @@
       "action": "SELL",
       "shares_delta": -10,
       "target_value": 0.0,
-      "current_value": 3446.1
+      "current_value": 3527.1
     },
     {
       "ticker": "IEFA",
       "action": "SELL",
       "shares_delta": -1,
-      "target_value": 3526.68,
-      "current_value": 3685.89
+      "target_value": 3549.56,
+      "current_value": 3696.42
     },
     {
       "ticker": "REET",
-      "action": "SELL",
-      "shares_delta": -1,
-      "target_value": 3526.68,
+      "action": "HOLD",
+      "shares_delta": 0,
+      "target_value": 3549.56,
       "current_value": 3565.73
     }
   ]
