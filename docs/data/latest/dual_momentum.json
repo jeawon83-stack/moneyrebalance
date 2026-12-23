@@ -1,7 +1,7 @@
 {
-  "as_of": "2026-12-22",
+  "as_of": "2026-12-23",
   "is_rebalance_day": false,
-  "usd_krw_rate": 1338.06005859375,
+  "usd_krw_rate": 1336.1300048828125,
   "classes": [
     {
       "name": "주식",
@@ -9,7 +9,7 @@
       "candidates": [
         {
           "ticker": "SPYM",
-          "return_lookback": 0.0875662961407111
+          "return_lookback": 0.08756640099839652
         },
         {
           "ticker": "IEFA",
@@ -25,7 +25,7 @@
       "candidates": [
         {
           "ticker": "LQD",
-          "return_lookback": -0.019243602040243113
+          "return_lookback": -0.019243673309400466
         },
         {
           "ticker": "HYG",
@@ -57,7 +57,7 @@
       "candidates": [
         {
           "ticker": "TLT",
-          "return_lookback": -0.042947733022201895
+          "return_lookback": -0.0429478203957413
         },
         {
           "ticker": "GLD",
@@ -69,7 +69,7 @@
     }
   ],
   "safe_asset": "BIL",
-  "safe_asset_return": 0.03659444704523396,
+  "safe_asset_return": 0.03659453656258438,
   "lookback_months": 12,
   "target_allocation": [
     {
