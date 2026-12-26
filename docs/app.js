@@ -671,33 +671,60 @@ function krwContributionForMonth(strategy, m) {
   return rate ? contribution * rate : 0;
 }
 
+function carryoverKRW(strategy) {
+  const carryoverInput = document.getElementById(`db-${strategy.key}-carryover`);
+  const carryover = parseFloat(carryoverInput.value) || 0;
+  if (!strategy.autoBalance) return carryover;
+  const rate = firstAvailableRate(strategy);
+  return rate ? carryover * rate : 0;
+}
+
 function combinedCarryoverKRW() {
-  let total = 0;
-  DASHBOARD_STRATEGIES.forEach((s) => {
-    const carryoverInput = document.getElementById(`db-${s.key}-carryover`);
-    const carryover = parseFloat(carryoverInput.value) || 0;
-    if (!s.autoBalance) {
-      total += carryover;
-    } else {
-      const rate = firstAvailableRate(s);
-      if (rate) total += carryover * rate;
+  return DASHBOARD_STRATEGIES.reduce((sum, s) => sum + carryoverKRW(s), 0);
+}
+
+// 월별 합계(원화). 금액이 비어 있는 전략은 0원이 아니라 직전 금액에
+// 그 사이 불입금액을 더한 값으로 유지한다고 가정하고 estimated로 표시한다.
+function computeCombinedMonths() {
+  const lastKRW = DASHBOARD_STRATEGIES.map(carryoverKRW);
+  let prevBalance = combinedCarryoverKRW();
+  let prevEstimated = false;
+  const months = [];
+  for (let m = 1; m <= 12; m++) {
+    const actual = DASHBOARD_STRATEGIES.map((s) => krwBalanceForMonth(s, m));
+    const contribs = DASHBOARD_STRATEGIES.map((s) => krwContributionForMonth(s, m));
+    const contribution = contribs.reduce((sum, v) => sum + v, 0);
+
+    // 어느 전략에도 금액이 없는 달은 합계를 표시하지 않는다. 불입금액만 다음 비교 기준에 반영한다.
+    if (actual.every((v) => v === undefined)) {
+      if (prevBalance) {
+        contribs.forEach((c, i) => (lastKRW[i] += c));
+        prevBalance += contribution;
+      }
+      months.push({ balance: undefined, contribution, ret: null, estimated: false, returnEstimated: false });
+      continue;
     }
-  });
-  return total;
+
+    let estimated = false;
+    actual.forEach((v, i) => {
+      if (v !== undefined) {
+        lastKRW[i] = v;
+        return;
+      }
+      lastKRW[i] += contribs[i];
+      if (lastKRW[i]) estimated = true;
+    });
+    const balance = lastKRW.reduce((sum, v) => sum + v, 0);
+    const ret = computeMonthReturn(balance, prevBalance, contribution);
+    months.push({ balance, contribution, ret, estimated, returnEstimated: ret !== null && (estimated || prevEstimated) });
+    prevBalance = balance;
+    prevEstimated = estimated;
+  }
+  return months;
 }
 
 function collectCombinedReturns() {
-  let prevBalance = combinedCarryoverKRW();
-  const returns = [];
-  for (let m = 1; m <= 12; m++) {
-    const parts = DASHBOARD_STRATEGIES.map((s) => krwBalanceForMonth(s, m));
-    const anyDefined = parts.some((v) => v !== undefined);
-    const balance = anyDefined ? parts.reduce((sum, v) => sum + (v || 0), 0) : undefined;
-    const contribution = DASHBOARD_STRATEGIES.reduce((sum, s) => sum + krwContributionForMonth(s, m), 0);
-    returns.push(computeMonthReturn(balance, prevBalance, contribution));
-    if (balance !== undefined) prevBalance = balance;
-  }
-  return returns;
+  return computeCombinedMonths().map((month) => month.ret);
 }
 
 function updateDashboardReturns() {
@@ -720,22 +747,18 @@ function updateDashboardReturns() {
   });
 
   document.getElementById("db-total-carryover-display").textContent = fmtWon(combinedCarryoverKRW());
-  let prevTotalBalance = combinedCarryoverKRW();
-  for (let m = 1; m <= 12; m++) {
-    const parts = DASHBOARD_STRATEGIES.map((s) => krwBalanceForMonth(s, m));
-    const anyDefined = parts.some((v) => v !== undefined);
-    const totalBalance = anyDefined ? parts.reduce((sum, v) => sum + (v || 0), 0) : undefined;
-    const totalContribution = DASHBOARD_STRATEGIES.reduce((sum, s) => sum + krwContributionForMonth(s, m), 0);
-
-    document.getElementById(`db-total-balance-${m}`).textContent = totalBalance !== undefined ? fmtWon(totalBalance) : "-";
-    document.getElementById(`db-total-contrib-${m}`).textContent = fmtWon(totalContribution);
+  computeCombinedMonths().forEach((month, i) => {
+    const m = i + 1;
+    const balanceEl = document.getElementById(`db-total-balance-${m}`);
+    balanceEl.textContent = month.balance === undefined ? "-" : fmtWon(month.balance) + (month.estimated ? " *" : "");
+    balanceEl.title = month.estimated ? "금액이 비어 있는 전략은 직전 금액으로 계산한 추정값입니다." : "";
+    document.getElementById(`db-total-contrib-${m}`).textContent = fmtWon(month.contribution);
 
     const returnEl = document.getElementById(`db-total-return-${m}`);
-    const ret = computeMonthReturn(totalBalance, prevTotalBalance, totalContribution);
-    returnEl.textContent = ret === null ? "-" : fmtPercent(ret);
+    const ret = month.ret;
+    returnEl.textContent = ret === null ? "-" : fmtPercent(ret) + (month.returnEstimated ? " *" : "");
     returnEl.style.color = ret === null ? "" : ret >= 0 ? "var(--positive)" : "var(--negative)";
-    if (totalBalance !== undefined) prevTotalBalance = totalBalance;
-  }
+  });
 
   renderDashboardChart();
 }
