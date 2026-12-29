@@ -1,68 +1,68 @@
 {
-  "as_of": "2026-12-26",
+  "as_of": "2026-12-29",
   "is_rebalance_day": false,
-  "usd_krw_rate": 1336.25,
+  "usd_krw_rate": 1334.47998046875,
   "drift_threshold": 0.05,
   "holdings": [
     {
       "ticker": "IDV",
       "shares": 88,
-      "price": 41.12,
-      "value": 3618.56,
+      "price": 40.91,
+      "value": 3600.08,
       "avg_cost": 35.93,
-      "price_return": 0.1444,
+      "price_return": 0.1386,
       "trailing_dividend": 2.347,
-      "dividend_yield": 0.0571,
-      "current_weight": 0.3157,
+      "dividend_yield": 0.0574,
+      "current_weight": 0.3147,
       "target_weight": 0.33299999999999996
     },
     {
       "ticker": "SCHD",
       "shares": 114,
-      "price": 34.82,
-      "value": 3969.48,
+      "price": 34.93,
+      "value": 3982.02,
       "avg_cost": 28.83,
-      "price_return": 0.2078,
+      "price_return": 0.2116,
       "trailing_dividend": 1.057,
-      "dividend_yield": 0.0304,
-      "current_weight": 0.3463,
+      "dividend_yield": 0.0303,
+      "current_weight": 0.3481,
       "target_weight": 0.33399999999999996
     },
     {
       "ticker": "SCHY",
       "shares": 119,
-      "price": 32.56,
-      "value": 3874.64,
+      "price": 32.41,
+      "value": 3856.79,
       "avg_cost": 27.98,
-      "price_return": 0.1637,
+      "price_return": 0.1583,
       "trailing_dividend": 1.196,
-      "dividend_yield": 0.0367,
-      "current_weight": 0.338,
+      "dividend_yield": 0.0369,
+      "current_weight": 0.3372,
       "target_weight": 0.33299999999999996
     }
   ],
-  "total_value": 11462.68,
+  "total_value": 11438.89,
   "cash": 0,
   "target_vs_current": [
     {
       "ticker": "IDV",
       "target_weight": 0.33299999999999996,
-      "current_weight": 0.3157,
-      "drift": -0.0173,
+      "current_weight": 0.3147,
+      "drift": -0.0183,
       "needs_rebalance": false
     },
     {
       "ticker": "SCHD",
       "target_weight": 0.33399999999999996,
-      "current_weight": 0.3463,
-      "drift": 0.0123,
+      "current_weight": 0.3481,
+      "drift": 0.0141,
       "needs_rebalance": false
     },
     {
       "ticker": "SCHY",
       "target_weight": 0.33299999999999996,
-      "current_weight": 0.338,
-      "drift": 0.005,
+      "current_weight": 0.3372,
+      "drift": 0.0042,
       "needs_rebalance": false
     }
   ],
@@ -70,23 +70,23 @@
     {
       "ticker": "IDV",
       "action": "BUY",
-      "shares_delta": 4,
-      "target_value": 3817.07,
-      "current_value": 3618.56
+      "shares_delta": 5,
+      "target_value": 3809.15,
+      "current_value": 3600.08
     },
     {
       "ticker": "SCHD",
       "action": "SELL",
       "shares_delta": -4,
-      "target_value": 3828.54,
-      "current_value": 3969.48
+      "target_value": 3820.59,
+      "current_value": 3982.02
     },
     {
       "ticker": "SCHY",
       "action": "SELL",
       "shares_delta": -1,
-      "target_value": 3817.07,
-      "current_value": 3874.64
+      "target_value": 3809.15,
+      "current_value": 3856.79
     }
   ]
 }
