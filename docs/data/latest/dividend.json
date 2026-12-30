@@ -1,7 +1,7 @@
 {
-  "as_of": "2026-12-29",
+  "as_of": "2026-12-30",
   "is_rebalance_day": false,
-  "usd_krw_rate": 1334.47998046875,
+  "usd_krw_rate": 1336.219970703125,
   "drift_threshold": 0.05,
   "holdings": [
     {

@@ -1,7 +1,7 @@
 {
-  "as_of": "2026-12-29",
+  "as_of": "2026-12-30",
   "is_rebalance_day": false,
-  "usd_krw_rate": 1334.47998046875,
+  "usd_krw_rate": 1336.219970703125,
   "classes": [
     {
       "name": "주식",
@@ -9,7 +9,7 @@
       "candidates": [
         {
           "ticker": "SPYM",
-          "return_lookback": 0.0824455635812067
+          "return_lookback": 0.08244546070087222
         },
         {
           "ticker": "IEFA",
@@ -25,11 +25,11 @@
       "candidates": [
         {
           "ticker": "LQD",
-          "return_lookback": -0.024238645413427684
+          "return_lookback": -0.02423857483409253
         },
         {
           "ticker": "HYG",
-          "return_lookback": 0.005321138291485061
+          "return_lookback": 0.005321239363779817
         }
       ],
       "selected_asset": "BIL",
@@ -41,11 +41,11 @@
       "candidates": [
         {
           "ticker": "REET",
-          "return_lookback": 0.12537021933392745
+          "return_lookback": 0.12537004178325617
         },
         {
           "ticker": "REM",
-          "return_lookback": -0.2164872937233291
+          "return_lookback": -0.21648736806658386
         }
       ],
       "selected_asset": "REET",
@@ -57,7 +57,7 @@
       "candidates": [
         {
           "ticker": "TLT",
-          "return_lookback": -0.04872172596259883
+          "return_lookback": -0.04872155264586431
         },
         {
           "ticker": "GLD",
@@ -69,7 +69,7 @@
     }
   ],
   "safe_asset": "BIL",
-  "safe_asset_return": 0.03681030634191451,
+  "safe_asset_return": 0.0368103961318651,
   "lookback_months": 12,
   "target_allocation": [
     {
