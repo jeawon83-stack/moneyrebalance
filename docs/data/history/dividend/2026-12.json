@@ -1,0 +1,92 @@
+{
+  "as_of": "2026-12-31",
+  "is_rebalance_day": true,
+  "usd_krw_rate": 1333.3800048828125,
+  "drift_threshold": 0.05,
+  "holdings": [
+    {
+      "ticker": "IDV",
+      "shares": 88,
+      "price": 40.84,
+      "value": 3593.92,
+      "avg_cost": 35.93,
+      "price_return": 0.1367,
+      "trailing_dividend": 2.347,
+      "dividend_yield": 0.0575,
+      "current_weight": 0.3146,
+      "target_weight": 0.33299999999999996
+    },
+    {
+      "ticker": "SCHD",
+      "shares": 114,
+      "price": 34.97,
+      "value": 3986.58,
+      "avg_cost": 28.83,
+      "price_return": 0.213,
+      "trailing_dividend": 1.057,
+      "dividend_yield": 0.0302,
+      "current_weight": 0.349,
+      "target_weight": 0.33399999999999996
+    },
+    {
+      "ticker": "SCHY",
+      "shares": 119,
+      "price": 32.3,
+      "value": 3843.7,
+      "avg_cost": 27.98,
+      "price_return": 0.1544,
+      "trailing_dividend": 1.196,
+      "dividend_yield": 0.037,
+      "current_weight": 0.3365,
+      "target_weight": 0.33299999999999996
+    }
+  ],
+  "total_value": 11424.2,
+  "cash": 0,
+  "target_vs_current": [
+    {
+      "ticker": "IDV",
+      "target_weight": 0.33299999999999996,
+      "current_weight": 0.3146,
+      "drift": -0.0184,
+      "needs_rebalance": false
+    },
+    {
+      "ticker": "SCHD",
+      "target_weight": 0.33399999999999996,
+      "current_weight": 0.349,
+      "drift": 0.015,
+      "needs_rebalance": false
+    },
+    {
+      "ticker": "SCHY",
+      "target_weight": 0.33299999999999996,
+      "current_weight": 0.3365,
+      "drift": 0.0035,
+      "needs_rebalance": false
+    }
+  ],
+  "rebalance_actions": [
+    {
+      "ticker": "IDV",
+      "action": "BUY",
+      "shares_delta": 5,
+      "target_value": 3804.26,
+      "current_value": 3593.92
+    },
+    {
+      "ticker": "SCHD",
+      "action": "SELL",
+      "shares_delta": -4,
+      "target_value": 3815.68,
+      "current_value": 3986.58
+    },
+    {
+      "ticker": "SCHY",
+      "action": "SELL",
+      "shares_delta": -1,
+      "target_value": 3804.26,
+      "current_value": 3843.7
+    }
+  ]
+}
